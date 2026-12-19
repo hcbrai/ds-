@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek 长期记忆</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="title">
+        <h1>长期记忆</h1>
+        <p id="sub">读取中…</p>
+      </div>
+      <button id="settings" class="mini" title="设置">设置</button>
+    </div>
+
+    <input id="q" class="search" type="search" placeholder="搜索记忆…" autocomplete="off">
+
+    <div id="list" class="list"></div>
+
+    <div class="actions">
+      <button id="export" class="btn">导出 md</button>
+      <button id="import" class="btn">导入 md</button>
+      <button id="clear" class="btn danger">清空</button>
+    </div>
+    <p class="privacy">数据仅存本机浏览器 · 不联网 · 不自动发送</p>
+    <input id="file" type="file" accept=".md,text/markdown,.json,application/json" hidden>
+  </div>
+
+  <script src="../shared/memory.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

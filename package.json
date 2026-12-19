@@ -1,0 +1,10 @@
+{
+  "name": "ds-longterm-memory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "为 DeepSeek 网页版补上跨会话长期记忆的浏览器扩展",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

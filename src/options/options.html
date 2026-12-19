@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek 长期记忆 · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>DeepSeek 长期记忆</h1>
+    <p class="lead">为 DeepSeek 网页版补上跨会话记忆。所有数据只存在本机浏览器。</p>
+
+    <section>
+      <h2>记忆行为</h2>
+      <label class="row"><input type="checkbox" id="autoCapture"> <span>自动捕获页面问答<em>识别到新问答后自动存入本地记忆</em></span></label>
+      <label class="row"><input type="checkbox" id="captureAssistant"> <span>同时保存助手回复<em>关闭则只保存你的提问</em></span></label>
+      <label class="row"><input type="checkbox" id="autoInject"> <span>仅在新对话页面自动注入<em>开启后只在新建对话首页自动放入记忆；已有对话一律手动点面板的「一键注入」或按 Alt+M。只写入输入框，绝不自动点击发送</em></span></label>
+      <label class="row"><span>注入方式<em>地图模式只注入核心记忆 + 主题地图 + 相关条目；全部展开则按预算尽量全量；仅提醒不改输入框</em></span>
+        <select id="injectMode">
+          <option value="map">地图模式（推荐）</option>
+          <option value="full">全部展开</option>
+          <option value="reminder">仅提醒不插入</option>
+        </select>
+      </label>
+      <label class="row"><span>每次注入字符上限<em>400–20000，默认 2400，防止记忆撑爆上下文</em></span><input type="number" id="injectBudget" min="400" max="20000"></label>
+      <label class="row"><span>每次注入条数<em>1–20</em></span><input type="number" id="maxInject" min="1" max="20"></label>
+      <label class="row"><span>最多保存记忆<em>超出后按热度淘汰未置顶的旧记忆</em></span><input type="number" id="maxMemories" min="10" max="5000"></label>
+      <label class="row"><span>记忆半衰期（天）<em>默认 30 天，越久未用权重越低，影响淘汰与排序</em></span><input type="number" id="halfLifeDays" min="1" max="3650"></label>
+    </section>
+
+    <section>
+      <h2>数据管理</h2>
+      <div class="buttons">
+        <button id="export" class="btn">导出 Markdown</button>
+        <button id="import" class="btn">导入 Markdown</button>
+        <button id="clear" class="btn danger">清空全部记忆</button>
+      </div>
+      <input id="file" type="file" accept=".md,text/markdown,.json,application/json" hidden>
+    </section>
+
+    <section class="safe">
+      <h2>安全边界</h2>
+      <ul>
+        <li>只把内容写入输入框，不点击发送、不提交表单、不模拟回车。</li>
+        <li>扩展内没有任何网络请求，不调用 DeepSeek 或第三方 API。</li>
+        <li>数据存于 chrome.storage.local，只在本机浏览器内可见。</li>
+      </ul>
+    </section>
+
+    <div class="bar">
+      <button id="save" class="primary">保存设置</button>
+      <button id="reset" class="btn">恢复默认</button>
+      <span id="msg"></span>
+    </div>
+  </div>
+
+  <script src="../shared/memory.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
